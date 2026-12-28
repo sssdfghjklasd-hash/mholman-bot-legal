@@ -163,6 +163,68 @@
       margin-bottom: 20px;
     }
 
+    /* Announcements */
+    .notice-list {
+      display: grid;
+      gap: 12px;
+    }
+    .notice-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .notice-item.pinned {
+      border-left-color: var(--orange);
+    }
+    .notice-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      color: var(--dim);
+    }
+    .notice-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      background: #1e3a8a;
+      color: #dbeafe;
+    }
+    .notice-badge.pin {
+      background: #9a3412;
+      color: #ffedd5;
+    }
+    .notice-badge.update {
+      background: #14532d;
+      color: #dcfce7;
+    }
+    .notice-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .notice-item p {
+      color: var(--muted);
+      font-size: 14px;
+      white-space: pre-line;
+    }
+    .notice-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      color: var(--dim);
+      font-size: 14px;
+    }
+
     /* Feature Grid */
     .grid {
       display: grid;
@@ -300,6 +362,7 @@
         <span>M홀맨 공식 봇</span>
       </a>
       <nav class="nav-links">
+        <a href="#notices">공지사항</a>
         <a href="#features">기능</a>
         <a href="#commands">명령어</a>
         <a href="#links">공식 링크</a>
@@ -332,6 +395,17 @@
         </div>
       </div>
     </div>
+
+    <section id="notices">
+      <h2 class="section-title">공지사항</h2>
+      <p class="section-sub">운영자(M홀맨)만 등록·수정할 수 있는 공식 공지 게시판입니다.</p>
+      <div id="notice-list" class="notice-list">
+        <div class="notice-empty">공지사항을 불러오는 중입니다…</div>
+      </div>
+      <p class="note">
+        <strong>관리 안내:</strong> 공지는 저장소 소유자만 수정할 수 있는 <code>announcements.json</code>으로 관리되어 외부인이 임의로 글을 올릴 수 없습니다.
+      </p>
+    </section>
 
     <section id="features">
       <h2 class="section-title">주요 기능</h2>
@@ -425,5 +499,52 @@
       <p>© 2026 M홀맨 (MHolman) · MH Music. All rights reserved.</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const container = document.getElementById("notice-list");
+      function esc(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+      fetch("announcements.json", { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (items) {
+          if (!Array.isArray(items) || items.length === 0) {
+            container.innerHTML = '<div class="notice-empty">등록된 공지사항이 아직 없습니다.</div>';
+            return;
+          }
+          items.sort(function (a, b) {
+            if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+            return String(b.date || "").localeCompare(String(a.date || ""));
+          });
+          container.innerHTML = items.map(function (item) {
+            const cat = String(item.category || "공지");
+            const badgeClass = cat === "업데이트" ? "notice-badge update" : "notice-badge";
+            const pinHtml = item.pinned ? '<span class="notice-badge pin">고정</span>' : "";
+            return (
+              '<article class="notice-item' + (item.pinned ? " pinned" : "") + '">' +
+                '<div class="notice-meta">' +
+                  pinHtml +
+                  '<span class="' + badgeClass + '">' + esc(cat) + '</span>' +
+                  '<span>' + esc(item.date) + '</span>' +
+                '</div>' +
+                '<h3>' + esc(item.title) + '</h3>' +
+                '<p>' + esc(item.content) + '</p>' +
+              '</article>'
+            );
+          }).join("");
+        })
+        .catch(function () {
+          container.innerHTML = '<div class="notice-empty">공지사항을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.</div>';
+        });
+    })();
+  </script>
 </body>
 </html>
