@@ -1,346 +1,429 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>M홀맨 공식 봇 (MHolman Official Bot) — MH Music</title>
-<meta name="description" content="M홀맨 공식 봇(MHolman Official Bot) 공식 안내 페이지입니다. 유튜브 업로드 알림, 신곡 발매 D-Day 알림과 이용약관·개인정보처리방침을 확인하세요." />
-<meta name="theme-color" content="#0b0b12" />
-<style>
-  :root {
-    --bg: #0b0b12;
-    --bg-soft: #101019;
-    --card: #15151f;
-    --card-2: #1b1b28;
-    --line: rgba(255,255,255,.08);
-    --line-strong: rgba(255,255,255,.14);
-    --text: #eef0f6;
-    --muted: #9aa0b4;
-    --accent: #7c5cff;
-    --accent-2: #a78bfa;
-    --cyan: #5eead4;
-    --radius: 18px;
-    --max: 980px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background:
-      radial-gradient(900px 500px at 50% -10%, rgba(124,92,255,.28), transparent 60%),
-      radial-gradient(700px 400px at 100% 10%, rgba(94,234,212,.10), transparent 60%),
-      var(--bg);
-    color: var(--text);
-    font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    word-break: keep-all;
-  }
-  a { color: inherit; }
-  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M홀맨 공식 봇 — MH Music 디스코드 알림 봇</title>
+  <meta name="description" content="M홀맨 · MH Music 공식 디스코드 봇. 유튜브 신곡·영상 자동 알림, 치지직·숲·트위치 구독 관리, 커스텀 알림 설정을 한 번에!" />
+  <link rel="icon" type="image/png" href="assets/bot-icon.png" />
+  <meta property="og:title" content="M홀맨 공식 봇" />
+  <meta property="og:description" content="MH Music 신곡·유튜브·라이브·구독 알림을 전하는 공식 디스코드 봇" />
+  <meta property="og:image" content="assets/bot-banner.png" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --dim: #94a3b8;
+      --blue: #3b82f6;
+      --blurple: #5865f2;
+      --orange: #f97316;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
 
-  /* ---------- nav ---------- */
-  header.nav {
-    position: sticky; top: 0; z-index: 20;
-    backdrop-filter: blur(14px);
-    background: rgba(11,11,18,.72);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner { display: flex; align-items: center; gap: 14px; height: 62px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
-  .brand-mark {
-    width: 32px; height: 32px; border-radius: 10px;
-    display: grid; place-items: center;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff; font-weight: 800; font-size: 15px;
-    box-shadow: 0 6px 18px rgba(124,92,255,.45);
-  }
-  .brand small { color: var(--muted); font-weight: 500; font-size: 12px; display: block; line-height: 1.1; }
-  .nav-spacer { flex: 1; }
-  .nav-links { display: flex; gap: 4px; }
-  .nav-links a {
-    text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
-    padding: 8px 12px; border-radius: 10px; transition: .15s;
-  }
-  .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255,255,255,.06); }
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--blue);
+      background: #f5f7fa;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .nav-links a:hover { color: var(--text); }
 
-  /* ---------- hero ---------- */
-  .hero { padding: 72px 0 36px; text-align: center; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 13px; font-weight: 600; color: var(--accent-2);
-    background: rgba(124,92,255,.12); border: 1px solid rgba(124,92,255,.35);
-    padding: 7px 14px; border-radius: 999px;
-  }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
-  h1 {
-    margin: 22px 0 6px;
-    font-size: clamp(34px, 6.5vw, 58px);
-    line-height: 1.14;
-    letter-spacing: -.03em;
-    font-weight: 800;
-    background: linear-gradient(180deg, #ffffff 25%, #b9bdf0 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .hero .en { color: var(--muted); font-size: clamp(15px, 2.4vw, 18px); letter-spacing: .01em; margin: 0 0 14px; }
-  .hero p.lead { max-width: 620px; margin: 0 auto; color: #c6cadb; font-size: 16px; }
-  .meta-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 26px 0 30px; }
-  .chip {
-    font-size: 12.5px; color: var(--muted);
-    background: rgba(255,255,255,.04); border: 1px solid var(--line);
-    padding: 7px 12px; border-radius: 999px;
-    font-variant-numeric: tabular-nums;
-  }
-  .chip b { color: #cfd3e6; font-weight: 600; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    text-decoration: none; font-weight: 700; font-size: 15px;
-    padding: 14px 22px; border-radius: 14px;
-    border: 1px solid transparent; transition: .18s transform, .18s box-shadow, .18s background;
-  }
-  .btn:active { transform: translateY(1px); }
-  .btn-primary {
-    color: #fff;
-    background: linear-gradient(135deg, var(--accent), #9a7dff);
-    box-shadow: 0 10px 28px rgba(124,92,255,.38);
-  }
-  .btn-primary:hover { box-shadow: 0 14px 34px rgba(124,92,255,.5); transform: translateY(-1px); }
-  .btn-ghost {
-    color: var(--text); background: rgba(255,255,255,.05); border-color: var(--line-strong);
-  }
-  .btn-ghost:hover { background: rgba(255,255,255,.09); transform: translateY(-1px); }
+    /* Hero */
+    .hero {
+      padding: 44px 0 36px;
+    }
+    .hero-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .hero-banner {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-bottom: 3px solid var(--blue);
+    }
+    .hero-body {
+      padding: 28px 24px 32px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--blurple);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+    .hero-body h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    .hero-body p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 15.5px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--blurple);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #4752c4; }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--orange); }
 
-  /* ---------- sections ---------- */
-  section.block { padding: 30px 0; }
-  .sec-head { margin: 0 0 18px; }
-  .sec-head h2 { margin: 0 0 4px; font-size: clamp(20px, 3vw, 26px); letter-spacing: -.02em; }
-  .sec-head p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    /* Sections */
+    section { padding: 36px 0; }
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      color: var(--dim);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
 
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .card {
-    background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)), var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 20px;
-  }
-  .card .ico {
-    width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-    background: rgba(124,92,255,.14); border: 1px solid rgba(124,92,255,.3);
-    font-size: 19px; margin-bottom: 12px;
-  }
-  .card h3 { margin: 0 0 6px; font-size: 16.5px; letter-spacing: -.01em; }
-  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    /* Feature Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1.5px solid var(--blue);
+      color: var(--text);
+    }
+    .card .tag.red { border-color: var(--red); }
+    .card .tag.green { border-color: var(--green); }
+    .card .tag.orange { border-color: var(--orange); }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
 
-  /* ---------- commands ---------- */
-  .table-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--line); border-radius: var(--radius);
-    background: var(--card);
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
-  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  tr:last-child td { border-bottom: 0; }
-  th { color: var(--muted); font-weight: 600; font-size: 12.5px; letter-spacing: .03em; background: rgba(255,255,255,.025); }
-  td code {
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 13px; color: #d6ccff; background: rgba(124,92,255,.14);
-    border: 1px solid rgba(124,92,255,.28);
-    padding: 2px 7px; border-radius: 7px; white-space: nowrap;
-  }
-  td.desc { color: #c9cddf; }
-  .scope { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-  .scope.all { color: #8ff0dc; background: rgba(94,234,212,.1); border: 1px solid rgba(94,234,212,.3); }
-  .scope.admin { color: #ffcf8a; background: rgba(255,190,90,.1); border: 1px solid rgba(255,190,90,.3); }
+    /* Command Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 520px;
+    }
+    th, td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #93c5fd;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--dim);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--orange);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
 
-  /* ---------- links ---------- */
-  .links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .link-card {
-    display: flex; flex-direction: column; gap: 4px;
-    text-decoration: none; padding: 18px; border-radius: 16px;
-    background: var(--card); border: 1px solid var(--line); transition: .18s;
-  }
-  .link-card:hover { border-color: rgba(124,92,255,.5); background: var(--card-2); transform: translateY(-1px); }
-  .link-card span.k { font-size: 12px; color: var(--muted); }
-  .link-card span.v { font-size: 14.5px; font-weight: 700; color: #e6e8f5; word-break: break-all; }
+    /* Links Grid */
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .link-chip {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .link-chip:hover { border-color: var(--blue); }
+    .link-chip span {
+      display: block;
+      color: var(--dim);
+      font-size: 12px;
+      font-weight: 400;
+      margin-top: 2px;
+    }
 
-  /* ---------- notice / footer ---------- */
-  .note {
-    margin-top: 16px; padding: 14px 16px; border-radius: 14px;
-    border: 1px solid var(--line); background: rgba(255,255,255,.025);
-    color: var(--muted); font-size: 13.5px;
-  }
-  footer {
-    margin-top: 46px; padding: 30px 0 44px; border-top: 1px solid var(--line);
-    color: var(--muted); font-size: 13px;
-  }
-  .foot-inner { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
-  footer a { color: #c9cddf; text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-  .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
-
-  @media (max-width: 760px) {
-    .grid { grid-template-columns: 1fr; }
-    .links-grid { grid-template-columns: 1fr; }
-    .hero { padding: 52px 0 26px; }
-    .nav-links a { padding: 8px 9px; font-size: 13px; }
-    .brand small { display: none; }
-    .cta-row .btn { flex: 1 1 100%; }
-  }
-</style>
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      font-size: 13px;
+      color: var(--dim);
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
 </head>
 <body>
-
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="./index.html">
-      <span class="brand-mark">M</span>
-      <span>M홀맨 공식 봇 <small>MHolman Official Bot · MH Music</small></span>
-    </a>
-    <span class="nav-spacer"></span>
-    <nav class="nav-links" aria-label="주요 문서">
-      <a href="./terms.html">이용약관</a>
-      <a href="./privacy.html">개인정보처리방침</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <span class="pill"><span class="dot"></span> Discord 공식 봇 · MH Music</span>
-    <h1>M홀맨 공식 봇</h1>
-    <p class="en">MHolman Official Bot</p>
-    <p class="lead">
-      M홀맨(MHolman) 공식 디스코드 서버의 알림 봇입니다. 유튜브 새 영상 업로드와 신곡 발매 D-Day 소식을
-      서버로 가장 빠르게 전달해 드립니다.
-    </p>
-    <div class="meta-chips">
-      <span class="chip">Application ID <b>1586896597483130983</b></span>
-      <span class="chip">운영 <b>M홀맨(MHolman) / MH Music</b></span>
-      <span class="chip">시행일 <b>2026년 12월 28일</b></span>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="./terms.html">이용약관 보기 →</a>
-      <a class="btn btn-ghost" href="./privacy.html">개인정보처리방침 보기 →</a>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="sec-head">
-      <h2>주요 기능</h2>
-      <p>아래 기능만 수행하며, 그 외의 정보를 읽거나 저장하지 않습니다.</p>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <div class="ico" aria-hidden="true">📺</div>
-        <h3>유튜브 업로드 알림</h3>
-        <p>M홀맨 유튜브 채널의 공개 RSS 피드를 주기적으로 확인해, 새 영상·쇼츠가 올라오면 지정된 채널에 자동으로 알림을 보냅니다.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true">🔔</div>
-        <h3>신곡 발매 D-Day 알림</h3>
-        <p>정해진 신곡 발매 일정을 기준으로 D-7 · D-3 · D-1 · D-DAY에 맞춰 발매 소식을 알림 채널에 전달합니다.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true">💬</div>
-        <h3>슬래시 명령어</h3>
-        <p>신곡 일정, 최신 영상, 공식 링크, 도움말 등을 슬래시 명령어로 바로 확인할 수 있습니다.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true">🎭</div>
-        <h3>알림 역할 버튼</h3>
-        <p>버튼 한 번으로 신곡·영상·라이브·이벤트 알림 역할을 스스로 받거나 해제할 수 있습니다. 역할 부여·해제에만 Discord의 <code>Manage Roles</code> 권한을 사용합니다.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="sec-head">
-      <h2>슬래시 명령어</h2>
-      <p>서버 안에서 <code>/</code> 를 입력해 사용할 수 있습니다.</p>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>명령어</th><th>사용 범위</th><th>설명</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>/신곡일정</code></td>
-            <td><span class="scope all">모두</span></td>
-            <td class="desc">예정된 신곡 발매 일정과 오늘 기준 D-Day를 보여줍니다.</td>
-          </tr>
-          <tr>
-            <td><code>/최신영상</code></td>
-            <td><span class="scope all">모두</span></td>
-            <td class="desc">M홀맨 유튜브 채널의 최신 영상 3개를 보여줍니다.</td>
-          </tr>
-          <tr>
-            <td><code>/공식링크</code></td>
-            <td><span class="scope all">모두</span></td>
-            <td class="desc">공식 유튜브·SNS·넥스트젠 링크와 문의 이메일을 한눈에 보여줍니다.</td>
-          </tr>
-          <tr>
-            <td><code>/라이브등록</code></td>
-            <td><span class="scope admin">관리자</span></td>
-            <td class="desc">라이브 방송 일정을 등록하고 라이브 알림 역할을 멘션합니다. (서버 관리 권한 필요)</td>
-          </tr>
-          <tr>
-            <td><code>/알림설정</code></td>
-            <td><span class="scope admin">관리자</span></td>
-            <td class="desc">알림 역할을 스스로 받고 해제하는 버튼 메시지를 해당 채널에 보냅니다. (서버 관리 권한 필요)</td>
-          </tr>
-          <tr>
-            <td><code>/알림상태</code></td>
-            <td><span class="scope admin">관리자</span></td>
-            <td class="desc">모니터링 채널, 마지막 감지 영상, 신곡 알림 상태를 확인합니다. (서버 관리 권한 필요)</td>
-          </tr>
-          <tr>
-            <td><code>/도움말</code></td>
-            <td><span class="scope all">모두</span></td>
-            <td class="desc">봇의 모든 명령어와 사용법을 알려줍니다.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="sec-head">
-      <h2>공식 링크 및 문의</h2>
-      <p>봇 운영, 데이터 삭제, 약관 관련 문의는 이메일로 받습니다.</p>
-    </div>
-    <div class="links-grid">
-      <a class="link-card" href="https://nextgen.kr/sdwop" target="_blank" rel="noopener">
-        <span class="k">공식 링크 모음 (NextGen)</span>
-        <span class="v">nextgen.kr/sdwop</span>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="assets/bot-icon.png" alt="M홀맨 공식 봇 아이콘" />
+        <span>M홀맨 공식 봇</span>
       </a>
-      <a class="link-card" href="https://www.youtube.com/@mholman.5252" target="_blank" rel="noopener">
-        <span class="k">YouTube · M홀맨</span>
-        <span class="v">youtube.com/@mholman.5252</span>
-      </a>
-      <a class="link-card" href="mailto:omen-deafness-claw@duck.com">
-        <span class="k">문의 이메일</span>
-        <span class="v">omen-deafness-claw@duck.com</span>
-      </a>
+      <nav class="nav-links">
+        <a href="#features">기능</a>
+        <a href="#commands">명령어</a>
+        <a href="#links">공식 링크</a>
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
     </div>
-    <p class="note">
-      이 페이지는 M홀맨 공식 봇의 Discord 앱 인증(Verification) 제출을 위해 운영되는 공식 문서 페이지입니다.
-      수집·저장하는 정보의 범위는 <a href="./privacy.html">개인정보처리방침</a>에서 확인하실 수 있습니다.
-    </p>
-  </section>
-</main>
+  </header>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div>© 2026 M홀맨(MHolman) / MH Music · M홀맨 공식 봇 (Application ID 1586896597483130983)</div>
-    <div class="foot-links">
-      <a href="./terms.html">이용약관</a>
-      <a href="./privacy.html">개인정보처리방침</a>
-      <a href="mailto:omen-deafness-claw@duck.com">omen-deafness-claw@duck.com</a>
+  <main id="top" class="container">
+    <div class="hero">
+      <div class="hero-card">
+        <img class="hero-banner" src="assets/bot-banner.png" alt="M홀맨 공식 봇 배너" />
+        <div class="hero-body">
+          <span class="badge">OFFICIAL DISCORD BOT · MH MUSIC</span>
+          <h1>M홀맨 공식 봇</h1>
+          <p>
+            유튜브 신곡·영상 업로드 알림부터 치지직·숲(SOOP)·트위치 구독 관리,
+            커스텀 알림 메시지·접두사·프로필 설정까지 한 번에 챙겨 주는
+            <strong>M홀맨(MHolman)</strong> 공식 디스코드 봇입니다.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1586896597483130983&scope=bot%20applications.commands&permissions=268651520" target="_blank" rel="noopener noreferrer">
+              디스코드 서버에 초대하기
+            </a>
+            <a class="btn btn-secondary" href="https://www.youtube.com/@mholman.5252" target="_blank" rel="noopener noreferrer">
+              M홀맨 유튜브 채널
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</footer>
 
+    <section id="features">
+      <h2 class="section-title">주요 기능</h2>
+      <p class="section-sub">서버 운영에 꼭 필요한 최소 권한만 사용해 가볍고 안전하게 동작합니다.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag red">유튜브 RSS</span>
+          <h3>신곡 · 영상 자동 알림</h3>
+          <p>등록한 유튜브 채널의 새 영상과 쇼츠 업로드를 RSS로 감지해 지정한 알림 채널에 바로 알려 드립니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag green">멀티 플랫폼</span>
+          <h3>치지직 · 숲 · 트위치 관리</h3>
+          <p>좋아하는 스트리머 채널을 한 서버에서 팔로우/즐겨찾기 등록하고 목록으로 깔끔하게 관리합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag orange">커스텀 설정</span>
+          <h3>알림 디자인 자유 설정</h3>
+          <p>기본 알림 메시지 템플릿, 접두사, Embed 프로필 이름·아이콘을 서버 취향에 맞게 바꿀 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">개인정보 보호</span>
+          <h3>일반 채팅 미수집</h3>
+          <p>일반 메시지 내용이나 개인정보를 수집하지 않으며, 알림 동작에 필요한 최소 설정값만 저장합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands">
+      <h2 class="section-title">한국어 슬래시 명령어</h2>
+      <p class="section-sub">채팅창에 <code>/</code>를 입력해 간편하게 실행할 수 있습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>명령어</th>
+              <th>설명</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/구독</code></td><td>지정한 채널(기본: 현재 채널)에 유튜브 채널 알림을 등록합니다.</td></tr>
+            <tr><td><code>/구독취소</code></td><td>등록된 유튜브 채널의 알림 구독을 해제합니다.</td></tr>
+            <tr><td><code>/목록</code></td><td>서버에 등록된 유튜브·치지직·숲·트위치 구독 목록을 한눈에 확인합니다.</td></tr>
+            <tr><td><code>/치지직 팔로우</code> · <code>팔로우취소</code></td><td>치지직 채널 알림 목록을 추가하거나 삭제합니다.</td></tr>
+            <tr><td><code>/숲 즐겨찾기</code> · <code>즐겨찾기삭제</code></td><td>숲(SOOP, 구 아프리카TV) 방송국 목록을 추가하거나 삭제합니다.</td></tr>
+            <tr><td><code>/트위치 팔로우</code> · <code>팔로우취소</code></td><td>트위치 채널 알림 목록을 추가하거나 삭제합니다.</td></tr>
+            <tr><td><code>/설정 메시지</code></td><td>기본 알림 메시지 템플릿을 설정합니다.</td></tr>
+            <tr><td><code>/설정 접두사</code></td><td>알림 앞에 붙는 기본 접두사를 설정합니다.</td></tr>
+            <tr><td><code>/설정 프로필</code></td><td>알림 Embed에 표시할 커스텀 이름과 아이콘을 설정합니다.</td></tr>
+            <tr><td><code>/설정 확인</code></td><td>현재 서버에 저장된 알림 설정 전체를 확인합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        <strong>안내:</strong> 유튜브 RSS 알림은 별도 API 키 없이 바로 자동 확인되며,
+        치지직·숲(SOOP)·트위치 실시간 방송 알림은 해당 플랫폼 API/웹훅 연결 설정 시 자동 발송됩니다.
+        Application ID: <code>1586896597483130983</code>
+      </p>
+    </section>
+
+    <section id="links">
+      <h2 class="section-title">M홀맨 공식 채널</h2>
+      <p class="section-sub">음악 소식과 이벤트는 공식 계정에서 가장 먼저 만나보실 수 있어요.</p>
+      <div class="links">
+        <a class="link-chip" href="https://www.youtube.com/@mholman.5252" target="_blank" rel="noopener noreferrer">
+          YouTube <span>@mholman.5252</span>
+        </a>
+        <a class="link-chip" href="https://www.instagram.com/mholman.5252/" target="_blank" rel="noopener noreferrer">
+          Instagram <span>@mholman.5252</span>
+        </a>
+        <a class="link-chip" href="https://www.tiktok.com/@mholman.5252" target="_blank" rel="noopener noreferrer">
+          TikTok <span>@mholman.5252</span>
+        </a>
+        <a class="link-chip" href="https://x.com/mholman5252" target="_blank" rel="noopener noreferrer">
+          X (Twitter) <span>@mholman5252</span>
+        </a>
+        <a class="link-chip" href="mailto:omen-deafness-claw@duck.com">
+          문의 이메일 <span>omen-deafness-claw@duck.com</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="https://github.com/sssdfghjklasd-hash/mholman-bot-legal" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+      </div>
+      <p>© 2026 M홀맨 (MHolman) · MH Music. All rights reserved.</p>
+    </div>
+  </footer>
 </body>
 </html>
