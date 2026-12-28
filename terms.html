@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>이용약관 — M홀맨 공식 봇 (MHolman Official Bot)</title>
+<meta name="description" content="M홀맨 공식 봇(MHolman Official Bot) 서비스 이용약관입니다. 시행일 2026년 12월 28일." />
+<meta name="theme-color" content="#0b0b12" />
+<style>
+  :root {
+    --bg: #0b0b12;
+    --card: #15151f;
+    --line: rgba(255,255,255,.08);
+    --line-strong: rgba(255,255,255,.14);
+    --text: #eef0f6;
+    --muted: #9aa0b4;
+    --accent: #7c5cff;
+    --accent-2: #a78bfa;
+    --cyan: #5eead4;
+    --radius: 18px;
+    --max: 900px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 480px at 50% -10%, rgba(124,92,255,.24), transparent 60%),
+      radial-gradient(700px 380px at 100% 8%, rgba(94,234,212,.08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+  a { color: #c9bcff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  header.nav {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(14px);
+    background: rgba(11,11,18,.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; gap: 14px; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -.01em; color: var(--text); }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; font-weight: 800; font-size: 15px;
+    box-shadow: 0 6px 18px rgba(124,92,255,.45);
+  }
+  .brand small { color: var(--muted); font-weight: 500; font-size: 12px; display: block; line-height: 1.1; }
+  .nav-spacer { flex: 1; }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
+    padding: 8px 12px; border-radius: 10px; transition: .15s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255,255,255,.06); }
+
+  .doc-head { padding: 52px 0 18px; }
+  .doc-head .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 600; color: var(--accent-2);
+    background: rgba(124,92,255,.12); border: 1px solid rgba(124,92,255,.35);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .doc-head h1 { margin: 16px 0 6px; font-size: clamp(28px, 5vw, 42px); line-height: 1.2; letter-spacing: -.03em; font-weight: 800; }
+  .doc-head p.sub { margin: 0; color: var(--muted); font-size: 15px; }
+  .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    font-size: 12.5px; color: var(--muted);
+    background: rgba(255,255,255,.04); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .chip b { color: #cfd3e6; font-weight: 600; }
+
+  .doc-body {
+    margin: 12px 0 8px;
+    background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.008)), var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(20px, 4vw, 40px);
+  }
+  .doc-body h2 {
+    margin: 34px 0 10px; font-size: 19px; letter-spacing: -.015em; font-weight: 700;
+    padding-top: 22px; border-top: 1px solid var(--line);
+  }
+  .doc-body h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .doc-body p { margin: 0 0 10px; color: #d3d6e4; font-size: 14.8px; }
+  .doc-body ul, .doc-body ol { margin: 0 0 12px; padding-left: 20px; color: #d3d6e4; font-size: 14.8px; }
+  .doc-body li { margin: 5px 0; }
+  .doc-body li::marker { color: var(--accent-2); }
+  .doc-body strong { color: #fff; font-weight: 700; }
+  .doc-body code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px; color: #d6ccff; background: rgba(124,92,255,.14);
+    border: 1px solid rgba(124,92,255,.28); padding: 1px 6px; border-radius: 6px;
+  }
+  .doc-body .contact-box {
+    margin: 12px 0 6px; padding: 14px 16px; border-radius: 14px;
+    border: 1px solid var(--line-strong); background: rgba(124,92,255,.08);
+    font-size: 14.5px; color: #dcdff0;
+  }
+
+  /* English summary */
+  .en-box {
+    margin: 22px 0 0; padding: clamp(20px, 4vw, 34px);
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    word-break: normal;
+  }
+  .en-box h2 { margin: 0 0 4px; font-size: 19px; letter-spacing: -.01em; font-weight: 700; }
+  .en-box .en-note { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+  .en-box h3 { margin: 18px 0 6px; font-size: 15px; font-weight: 700; color: #e4e6f3; }
+  .en-box p, .en-box li { margin: 0 0 8px; color: #c3c7d9; font-size: 14px; line-height: 1.65; }
+  .en-box ul { margin: 0 0 8px; padding-left: 20px; }
+  .en-box li::marker { color: var(--cyan); }
+  .en-box a { color: #c9bcff; }
+  .badge-en {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em;
+    color: var(--cyan); background: rgba(94,234,212,.1); border: 1px solid rgba(94,234,212,.3);
+    padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+  }
+
+  .back-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none; font-weight: 700; font-size: 14px;
+    padding: 12px 18px; border-radius: 13px;
+    border: 1px solid var(--line-strong); color: var(--text);
+    background: rgba(255,255,255,.05); transition: .18s;
+  }
+  .btn:hover { background: rgba(255,255,255,.09); text-decoration: none; transform: translateY(-1px); }
+  .btn-primary {
+    color: #fff; border-color: transparent;
+    background: linear-gradient(135deg, var(--accent), #9a7dff);
+    box-shadow: 0 10px 26px rgba(124,92,255,.35);
+  }
+
+  footer {
+    margin-top: 40px; padding: 26px 0 44px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13px;
+  }
+  .foot-inner { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
+  footer a { color: #c9cddf; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 720px) {
+    .brand small { display: none; }
+    .nav-links a { padding: 8px 9px; font-size: 13px; }
+    .doc-body h2 { margin-top: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">M</span>
+      <span>M홀맨 공식 봇 <small>MHolman Official Bot · MH Music</small></span>
+    </a>
+    <span class="nav-spacer"></span>
+    <nav class="nav-links" aria-label="주요 문서">
+      <a class="active" href="./terms.html" aria-current="page">이용약관</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-head">
+    <span class="kicker">TERMS OF SERVICE</span>
+    <h1>M홀맨 공식 봇 이용약관</h1>
+    <p class="sub">M홀맨 공식 봇(MHolman Official Bot) 및 관련 서비스의 이용 조건을 안내합니다.</p>
+    <div class="doc-meta">
+      <span class="chip">시행일 <b>2026년 12월 28일</b></span>
+      <span class="chip">운영자 <b>M홀맨(MHolman) / MH Music</b></span>
+      <span class="chip">Application ID <b>1586896597483130983</b></span>
+    </div>
+  </div>
+
+  <article class="doc-body">
+    <h2>제1조 (목적)</h2>
+    <p>이 약관은 M홀맨(MHolman) / MH Music(이하 &ldquo;운영자&rdquo;)이 제공하는 디스코드 봇 서비스 &ldquo;M홀맨 공식 봇&rdquo;(영문명 <strong>MHolman Official Bot</strong>, Discord Application ID <code>1586896597483130983</code>, 이하 &ldquo;서비스&rdquo; 또는 &ldquo;봇&rdquo;)의 이용 조건과 절차, 운영자와 이용자의 권리·의무 및 책임 사항을 정하는 것을 목적으로 합니다.</p>
+
+    <h2>제2조 (정의)</h2>
+    <ol>
+      <li><strong>서비스</strong>: 운영자가 Discord 플랫폼을 통해 제공하는 M홀맨 공식 봇의 알림 전송, 명령어 응답 및 이와 관련된 일체의 기능을 말합니다.</li>
+      <li><strong>이용자</strong>: 봇이 초대된 디스코드 서버에 참여 중이거나 봇의 명령어·버튼 등 기능을 사용하는 디스코드 사용자를 말합니다.</li>
+      <li><strong>서버 관리자</strong>: 디스코드 서버에서 관리 권한(예: &ldquo;서버 관리&rdquo;, &ldquo;역할 관리&rdquo;)을 보유해 봇의 설정·관리 명령어를 사용할 수 있는 이용자를 말합니다.</li>
+      <li><strong>디스코드 서비스</strong>: 봇이 동작하는 기반이 되는 Discord Inc.의 플랫폼 및 API를 말합니다.</li>
+      <li><strong>유튜브 서비스</strong>: 봇이 알림 정보를 확인하기 위해 이용하는 YouTube 공개 RSS 피드(http://www.youtube.com) 등 Google LLC의 공개 서비스를 말합니다.</li>
+    </ol>
+    <p>이 약관에서 따로 정의되지 않은 용어는 디스코드 서비스의 약관 및 관계 법령에서 정한 뜻에 따릅니다.</p>
+
+    <h2>제3조 (약관의 효력 및 변경)</h2>
+    <ol>
+      <li>이 약관은 이 페이지에 게시하거나 봇이 참여한 디스코드 서버 내에서 고지함으로써 효력이 발생합니다.</li>
+      <li>운영자는 관련 법령 또는 서비스 운영상 필요한 경우 이 약관을 변경할 수 있습니다. 중요한 변경이 있을 경우 시행일 이전에 이 페이지 및 디스코드 공지 채널 등 합리적인 방법으로 안내합니다.</li>
+      <li>변경된 약관이 공지된 시행일 이후에도 서비스를 계속 이용하는 경우 이용자는 변경된 약관에 동의한 것으로 봅니다.</li>
+      <li>약관에 동의하지 않는 이용자는 서비스 이용을 중단할 수 있으며, 봇을 사용하지 않거나 서버에서 초대를 해제할 수 있습니다.</li>
+    </ol>
+
+    <h2>제4조 (서비스의 내용)</h2>
+    <p>운영자는 다음의 기능을 제공합니다. 봇은 아래에 명시된 범위의 동작만 수행합니다.</p>
+    <ul>
+      <li><strong>유튜브 업로드 알림</strong>: M홀맨 유튜브 채널(<code>UCfIBQeCox3RrylgMYaWa8oQ</code>)의 공개 RSS 피드를 주기적으로 확인하여 새 영상·쇼츠 업로드 시 지정된 채널로 알림 메시지를 전송합니다.</li>
+      <li><strong>신곡 발매 D-Day 알림</strong>: 운영자가 설정한 신곡 발매 일정을 기준으로 D-7 · D-3 · D-1 · D-DAY에 맞춰 발매 소식을 알림 채널로 전송합니다.</li>
+      <li><strong>슬래시 명령어 응답</strong>: <code>/신곡일정</code>, <code>/최신영상</code>, <code>/공식링크</code>, <code>/도움말</code> 및 서버 관리자 전용 <code>/라이브등록</code>, <code>/알림설정</code>, <code>/알림상태</code> 명령어에 응답합니다.</li>
+      <li><strong>알림 역할 버튼</strong>: 메시지 버튼을 눌러 알림 역할(신곡·영상·라이브·이벤트)을 스스로 받거나 해제할 수 있으며, 이때 Discord의 역할 관리(<code>Manage Roles</code>) 권한을 사용합니다.</li>
+    </ul>
+    <p>알림의 정확성·즉시성을 보장하지는 않으며, 외부 서비스(YouTube RSS, Discord API 등)의 상태나 운영 사정에 따라 알림이 지연되거나 누락될 수 있습니다.</p>
+
+    <h2>제5조 (이용자의 의무)</h2>
+    <ol>
+      <li>이용자는 Discord 서비스 이용약관, 커뮤니티 가이드라인 및 대한민국 관계 법령을 준수하여야 합니다.</li>
+      <li>이용자는 다음 각 호의 행위를 하여서는 안 됩니다.
+        <ul>
+          <li>봇 또는 그 기능을 악용하거나, 자동화된 대량 명령 전송 등으로 서비스 운영을 방해하는 행위</li>
+          <li>서버 관리 권한 없이 관리자 전용 명령어를 실행하려 하거나, 권한을 우회하려는 행위</li>
+          <li>봇의 이름·브랜드·결과 화면을 도용하여 운영자 또는 M홀맨을 사칭하는 행위</li>
+          <li>그 밖에 관련 법령 또는 공공질서·미풍양속에 반하는 행위</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h2>제6조 (서비스의 변경·중단)</h2>
+    <ol>
+      <li>운영자는 서비스의 내용·기능을 필요에 따라 변경하거나 추가·삭제할 수 있습니다.</li>
+      <li>운영자는 다음의 경우 사전 고지 없이 또는 사후에 서비스의 전부 또는 일부를 중단할 수 있습니다.
+        <ul>
+          <li>유지보수, 점검, 기능 개선이 필요한 경우</li>
+          <li>디스코드·유튜브 등 외부 서비스의 장애, 정책 변경 또는 API 변경이 있는 경우</li>
+          <li>운영상 중대한 사유가 발생한 경우(운영자의 부득이한 사정 포함)</li>
+        </ul>
+      </li>
+      <li>서비스는 원칙적으로 무료로 제공되며, 운영자는 별도의 유료 기능을 추가할 경우 사전에 관련 내용을 안내합니다.</li>
+    </ol>
+
+    <h2>제7조 (지식재산권)</h2>
+    <ol>
+      <li>M홀맨(MHolman), MH Music의 이름·로고·음원·영상·아트워크와 봇이 전송하는 임베드 및 메시지의 내용에 관한 권리는 운영자 또는 정당한 권리자에게 귀속됩니다.</li>
+      <li>봇은 알림 전송을 위해 YouTube 공개 정보(영상 제목, 링크, 게시 시각, 썸네일 등)와 운영자가 제공하는 신곡 일정·공식 링크 정보를 표시할 뿐이며, 이를 복제·배포하거나 제3자의 권리를 침해할 목적으로 사용하지 않습니다.</li>
+      <li>이용자는 운영자의 사전 서면 동의 없이 봇의 명칭·로고를 상업적 목적으로 사용할 수 없습니다.</li>
+    </ol>
+
+    <h2>제8조 (책임의 제한)</h2>
+    <ol>
+      <li>서비스는 현 상태 그대로(&ldquo;AS IS&rdquo;) 제공되며, 운영자는 알림의 내용·정확성·적시성 또는 서비스의 무중단·무오류 동작을 보증하지 않습니다.</li>
+      <li>운영자는 천재지변, 디스코드·유튜브 등 외부 서비스의 장애·정책 변경, 이용자의 귀책사유, 그 밖에 운영자가 합리적으로 통제할 수 없는 사유로 발생한 손해에 대하여 책임을 지지 않습니다.</li>
+      <li>운영자는 무료로 제공되는 서비스 이용과 관련하여 발생한 이용자 또는 제3자의 간접적·특별·징벌적 손해(이용 기회 상실, 데이터 손실 등을 포함)에 대하여 책임을 지지 않습니다.</li>
+      <li>위 각 항에도 불구하고 운영자의 고의 또는 중대한 과실로 인한 손해에 대해서는 관계 법령에 따라 책임을 부담합니다.</li>
+    </ol>
+
+    <h2>제9조 (이용 제한)</h2>
+    <ol>
+      <li>운영자는 이용자가 이 약관 또는 관계 법령을 위반하거나 서비스 운영을 방해하는 경우, 사전 고지 없이 해당 이용자에 대한 봇 기능 접근 제한, 서버에서의 봇 동작 중단 등을 할 수 있습니다.</li>
+      <li>이용자는 언제든지 자신의 디스코드 서버에서 봇을 추방하거나 봇 사용을 중단함으로써 서비스 이용을 종료할 수 있습니다.</li>
+    </ol>
+
+    <h2>제10조 (개인정보의 처리)</h2>
+    <p>봇의 개인정보·데이터 처리에 관한 사항은 별도의 <a href="./privacy.html">개인정보처리방침</a>에서 정하며, 해당 방침은 이 약관의 일부를 구성합니다.</p>
+
+    <h2>제11조 (준거법 및 분쟁의 해결)</h2>
+    <ol>
+      <li>이 약관은 대한민국 법률에 따라 해석되고 적용됩니다.</li>
+      <li>서비스 이용과 관련하여 운영자와 이용자 사이에 분쟁이 발생한 경우, 양 당사자는 성실히 협의하여 해결하도록 노력합니다. 협의가 어려운 경우, 대한민국 법원의 관할에 따릅니다.</li>
+    </ol>
+
+    <h2>제12조 (문의처)</h2>
+    <p>이 약관 및 서비스에 관한 문의는 아래의 연락처로 접수해 주시기 바랍니다.</p>
+    <div class="contact-box">
+      운영자: M홀맨(MHolman) / MH Music<br />
+      문의 이메일: <a href="mailto:omen-deafness-claw@duck.com">omen-deafness-claw@duck.com</a><br />
+      공식 링크: <a href="https://nextgen.kr/sdwop" target="_blank" rel="noopener">https://nextgen.kr/sdwop</a> · <a href="https://www.youtube.com/@mholman.5252" target="_blank" rel="noopener">https://www.youtube.com/@mholman.5252</a>
+    </div>
+  </article>
+
+  <section class="en-box" lang="en" aria-label="English summary">
+    <span class="badge-en">ENGLISH SUMMARY</span>
+    <h2>Terms of Service — English Summary</h2>
+    <p class="en-note">This is a convenience translation. In case of any discrepancy, the Korean version prevails.</p>
+    <h3>1. Service</h3>
+    <p>&ldquo;M홀맨 공식 봇&rdquo; (MHolman Official Bot, Discord Application ID <code>1586896597483130983</code>) is a Discord notification bot operated by M홀맨 (MHolman) / MH Music. It provides: (a) YouTube upload notifications via the public RSS feed of the M홀맨 channel; (b) D-Day release reminders for scheduled songs; (c) responses to slash commands (<code>/신곡일정</code>, <code>/최신영상</code>, <code>/공식링크</code>, <code>/라이브등록</code>, <code>/알림설정</code>, <code>/알림상태</code>, <code>/도움말</code>); and (d) self-service notification role buttons using Discord&rsquo;s Manage Roles permission.</p>
+    <h3>2. Acceptance and Changes</h3>
+    <p>By using the bot, you agree to these Terms. We may update these Terms and will post material changes on this page before they take effect. Continued use after the effective date constitutes acceptance.</p>
+    <h3>3. User Obligations</h3>
+    <p>You must comply with Discord&rsquo;s Terms of Service, Community Guidelines, and applicable laws. You may not abuse the bot, disrupt it with automated bulk commands, attempt to bypass admin-only permissions, or impersonate the operator or M홀맨.</p>
+    <h3>4. Availability and Disclaimer</h3>
+    <p>The bot is provided free of charge on an &ldquo;as is&rdquo; basis. We do not guarantee that notifications will always be timely, complete, or error-free; delays or omissions may occur due to YouTube, Discord, or other external services. We may change, suspend, or discontinue the service at any time.</p>
+    <h3>5. Intellectual Property</h3>
+    <p>All names, logos, music, videos, and artwork of M홀맨 / MH Music remain the property of their respective owners. The bot only displays publicly available YouTube information for notification purposes.</p>
+    <h3>6. Limitation of Liability</h3>
+    <p>To the maximum extent permitted by law, we are not liable for indirect, incidental, or consequential damages, or for losses caused by events beyond our reasonable control. Nothing in these Terms limits liability for our willful misconduct or gross negligence.</p>
+    <h3>7. Privacy</h3>
+    <p>Data handling is described in our <a href="./privacy.html">Privacy Policy</a>, which forms part of these Terms. The bot does not collect or store ordinary users&rsquo; message content or personal information.</p>
+    <h3>8. Governing Law and Contact</h3>
+    <p>These Terms are governed by the laws of the Republic of Korea. For any questions, contact <a href="mailto:omen-deafness-claw@duck.com">omen-deafness-claw@duck.com</a>.</p>
+    <p style="margin-top:12px;">Effective date: December 28, 2026.</p>
+  </section>
+
+  <div class="back-row">
+    <a class="btn" href="./index.html">← 홈으로</a>
+    <a class="btn btn-primary" href="./privacy.html">개인정보처리방침 보기 →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>© 2026 M홀맨(MHolman) / MH Music · M홀맨 공식 봇 (Application ID 1586896597483130983)</div>
+    <div class="foot-links">
+      <a href="./index.html">홈</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="mailto:omen-deafness-claw@duck.com">omen-deafness-claw@duck.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

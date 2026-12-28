@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>개인정보처리방침 — M홀맨 공식 봇 (MHolman Official Bot)</title>
+<meta name="description" content="M홀맨 공식 봇(MHolman Official Bot) 개인정보처리방침입니다. 봇은 일반 사용자의 메시지 내용이나 개인정보를 수집·저장하지 않습니다. 시행일 2026년 12월 28일." />
+<meta name="theme-color" content="#0b0b12" />
+<style>
+  :root {
+    --bg: #0b0b12;
+    --card: #15151f;
+    --line: rgba(255,255,255,.08);
+    --line-strong: rgba(255,255,255,.14);
+    --text: #eef0f6;
+    --muted: #9aa0b4;
+    --accent: #7c5cff;
+    --accent-2: #a78bfa;
+    --cyan: #5eead4;
+    --radius: 18px;
+    --max: 900px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 480px at 50% -10%, rgba(124,92,255,.24), transparent 60%),
+      radial-gradient(700px 380px at 100% 8%, rgba(94,234,212,.08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+  a { color: #c9bcff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  header.nav {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(14px);
+    background: rgba(11,11,18,.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; gap: 14px; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -.01em; color: var(--text); }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; font-weight: 800; font-size: 15px;
+    box-shadow: 0 6px 18px rgba(124,92,255,.45);
+  }
+  .brand small { color: var(--muted); font-weight: 500; font-size: 12px; display: block; line-height: 1.1; }
+  .nav-spacer { flex: 1; }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
+    padding: 8px 12px; border-radius: 10px; transition: .15s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255,255,255,.06); }
+
+  .doc-head { padding: 52px 0 18px; }
+  .doc-head .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 600; color: var(--accent-2);
+    background: rgba(124,92,255,.12); border: 1px solid rgba(124,92,255,.35);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .doc-head h1 { margin: 16px 0 6px; font-size: clamp(28px, 5vw, 42px); line-height: 1.2; letter-spacing: -.03em; font-weight: 800; }
+  .doc-head p.sub { margin: 0; color: var(--muted); font-size: 15px; }
+  .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    font-size: 12.5px; color: var(--muted);
+    background: rgba(255,255,255,.04); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .chip b { color: #cfd3e6; font-weight: 600; }
+
+  .summary-banner {
+    display: flex; gap: 12px; align-items: flex-start;
+    margin: 10px 0 16px; padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(94,234,212,.3);
+    background: rgba(94,234,212,.07);
+    color: #d9fbf4; font-size: 14.5px;
+  }
+  .summary-banner .ico { font-size: 20px; line-height: 1.2; }
+  .summary-banner b { color: #fff; }
+
+  .doc-body {
+    margin: 12px 0 8px;
+    background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.008)), var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(20px, 4vw, 40px);
+  }
+  .doc-body h2 {
+    margin: 34px 0 10px; font-size: 19px; letter-spacing: -.015em; font-weight: 700;
+    padding-top: 22px; border-top: 1px solid var(--line);
+  }
+  .doc-body h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .doc-body p { margin: 0 0 10px; color: #d3d6e4; font-size: 14.8px; }
+  .doc-body ul, .doc-body ol { margin: 0 0 12px; padding-left: 20px; color: #d3d6e4; font-size: 14.8px; }
+  .doc-body li { margin: 5px 0; }
+  .doc-body li::marker { color: var(--accent-2); }
+  .doc-body strong { color: #fff; font-weight: 700; }
+  .doc-body code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px; color: #d6ccff; background: rgba(124,92,255,.14);
+    border: 1px solid rgba(124,92,255,.28); padding: 1px 6px; border-radius: 6px;
+  }
+  .doc-body .contact-box {
+    margin: 12px 0 6px; padding: 14px 16px; border-radius: 14px;
+    border: 1px solid var(--line-strong); background: rgba(124,92,255,.08);
+    font-size: 14.5px; color: #dcdff0;
+  }
+  .table-wrap {
+    overflow-x: auto; margin: 0 0 12px;
+    border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.02);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: #d3d6e4; }
+  tr:last-child td { border-bottom: 0; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; background: rgba(255,255,255,.025); }
+  td code { white-space: nowrap; }
+
+  /* English summary */
+  .en-box {
+    margin: 22px 0 0; padding: clamp(20px, 4vw, 34px);
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    word-break: normal;
+  }
+  .en-box h2 { margin: 0 0 4px; font-size: 19px; letter-spacing: -.01em; font-weight: 700; }
+  .en-box .en-note { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+  .en-box h3 { margin: 18px 0 6px; font-size: 15px; font-weight: 700; color: #e4e6f3; }
+  .en-box p, .en-box li { margin: 0 0 8px; color: #c3c7d9; font-size: 14px; line-height: 1.65; }
+  .en-box ul { margin: 0 0 8px; padding-left: 20px; }
+  .en-box li::marker { color: var(--cyan); }
+  .en-box a { color: #c9bcff; }
+  .badge-en {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em;
+    color: var(--cyan); background: rgba(94,234,212,.1); border: 1px solid rgba(94,234,212,.3);
+    padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+  }
+
+  .back-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none; font-weight: 700; font-size: 14px;
+    padding: 12px 18px; border-radius: 13px;
+    border: 1px solid var(--line-strong); color: var(--text);
+    background: rgba(255,255,255,.05); transition: .18s;
+  }
+  .btn:hover { background: rgba(255,255,255,.09); text-decoration: none; transform: translateY(-1px); }
+  .btn-primary {
+    color: #fff; border-color: transparent;
+    background: linear-gradient(135deg, var(--accent), #9a7dff);
+    box-shadow: 0 10px 26px rgba(124,92,255,.35);
+  }
+
+  footer {
+    margin-top: 40px; padding: 26px 0 44px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13px;
+  }
+  .foot-inner { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
+  footer a { color: #c9cddf; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 720px) {
+    .brand small { display: none; }
+    .nav-links a { padding: 8px 9px; font-size: 13px; }
+    .doc-body h2 { margin-top: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">M</span>
+      <span>M홀맨 공식 봇 <small>MHolman Official Bot · MH Music</small></span>
+    </a>
+    <span class="nav-spacer"></span>
+    <nav class="nav-links" aria-label="주요 문서">
+      <a href="./terms.html">이용약관</a>
+      <a class="active" href="./privacy.html" aria-current="page">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-head">
+    <span class="kicker">PRIVACY POLICY</span>
+    <h1>M홀맨 공식 봇 개인정보처리방침</h1>
+    <p class="sub">M홀맨 공식 봇(MHolman Official Bot)이 어떤 정보를 다루고, 무엇을 저장하지 않는지 안내합니다.</p>
+    <div class="doc-meta">
+      <span class="chip">시행일 <b>2026년 12월 28일</b></span>
+      <span class="chip">운영자 <b>M홀맨(MHolman) / MH Music</b></span>
+      <span class="chip">Application ID <b>1586896597483130983</b></span>
+    </div>
+  </div>
+
+  <div class="summary-banner" role="note">
+    <span class="ico" aria-hidden="true">🔒</span>
+    <div>
+      <b>한 줄 요약:</b> M홀맨 공식 봇은 일반 사용자의 <b>메시지 내용이나 개인정보를 수집·저장하지 않습니다.</b>
+      서비스 동작에 꼭 필요한 최소한의 서버 설정·상태 값(채널 ID, 마지막으로 감지한 영상 ID, 알림 발송 여부 등)만
+      <code>state.json</code> 파일에 보관하며, 제3자에게 제공하거나 판매하지 않습니다.
+    </div>
+  </div>
+
+  <article class="doc-body">
+    <h2>1. 총칙</h2>
+    <p>M홀맨(MHolman) / MH Music(이하 &ldquo;운영자&rdquo;)은 디스코드 봇 서비스 &ldquo;M홀맨 공식 봇&rdquo;(영문명 <strong>MHolman Official Bot</strong>, Discord Application ID <code>1586896597483130983</code>, 이하 &ldquo;봇&rdquo; 또는 &ldquo;서비스&rdquo;)을 운영하면서 이용자의 정보를 소중히 다루기 위해 이 개인정보처리방침(이하 &ldquo;방침&rdquo;)을 수립·공개합니다. 이 방침은 봇이 처리하는 정보의 항목, 목적, 보관 기간, 파기 절차 및 이용자의 권리를 안내합니다.</p>
+
+    <h2>2. 봇이 수집·저장하지 않는 정보</h2>
+    <p>봇은 다음 정보를 <strong>수집하거나 저장하지 않습니다.</strong></p>
+    <ul>
+      <li>일반 사용자의 <strong>채팅 메시지 내용</strong>(서버의 일반 대화, DM 등)</li>
+      <li>일반 사용자의 이름·닉네임·이메일·전화번호·주소 등 개인식별 정보</li>
+      <li>음성 채널의 음성·오디오 데이터</li>
+      <li>사용자의 디스코드 프로필 사진, 상태 메시지, 활동 기록 등 부가 정보</li>
+    </ul>
+    <p>봇은 Discord의 <strong>특권 인텐트(Privileged Intents)</strong>인 &ldquo;메시지 콘텐츠(Message Content)&rdquo; 및 &ldquo;서버 멤버(Members)&rdquo; 권한을 사용하지 않으므로, 서버의 일반 메시지 내용을 읽을 수 없습니다. 봇은 자신이 호출된 슬래시 명령어와 버튼 상호작용에만 응답합니다.</p>
+
+    <h2>3. 봇이 저장하는 최소한의 정보</h2>
+    <p>봇이 알림을 보내고 중복 알림을 막기 위해 운영 서버의 <code>state.json</code> 파일에 보관하는 정보는 아래와 같으며, 모두 서비스 동작에 필요한 최소한의 기술적 데이터입니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>항목</th><th>내용</th><th>용도</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>채널 ID</strong></td>
+            <td>알림을 보낼 디스코드 채널 및 알림 역할의 식별 정보(채널·역할 ID, 서버 설정값)</td>
+            <td>올바른 채널에 알림을 보내기 위해</td>
+          </tr>
+          <tr>
+            <td><strong>마지막 감지 영상 ID</strong> 및 처리 기록</td>
+            <td>유튜브 RSS에서 확인한 최근 영상의 ID·제목·확인 시각·최근 알림 기록</td>
+            <td>새 영상만 골라 한 번씩 알림을 보내기 위해</td>
+          </tr>
+          <tr>
+            <td><strong>알림 발송 여부</strong></td>
+            <td>신곡 D-7·D-3·D-1·D-DAY 알림을 보낸 날짜 및 결과 기록</td>
+            <td>같은 알림이 중복 발송되지 않도록 하기 위해</td>
+          </tr>
+          <tr>
+            <td><strong>등록된 라이브 일정</strong></td>
+            <td>서버 관리자가 <code>/라이브등록</code> 명령어로 입력한 방송 제목·일시·링크·소개(최대 30건)</td>
+            <td>라이브 일정 공지 및 알림을 위해</td>
+          </tr>
+          <tr>
+            <td><strong>오류·점검 기록</strong></td>
+            <td>마지막 RSS 확인 시각, 마지막 오류 메시지 등 운영 상태 값</td>
+            <td>서비스 상태 확인 및 장애 대응을 위해</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>위 정보에는 일반 이용자의 개인정보가 포함되지 않으며, 봇은 슬래시 명령어를 실행한 사용자의 디스코드 사용자 ID를 <strong>응답을 보내는 순간에만</strong> 사용하고 별도로 저장하지 않습니다.</p>
+    <p>알림 역할(신곡·영상·라이브·이벤트)은 디스코드의 역할 시스템을 통해 부여·해제되며, 봇은 누가 어떤 역할을 받았는지 별도의 데이터베이스나 파일로 저장하지 않습니다.</p>
+
+    <h2>4. 정보의 이용 목적</h2>
+    <ul>
+      <li>유튜브 새 영상·쇼츠 업로드 알림 전송</li>
+      <li>신곡 발매 일정 D-Day 알림 전송</li>
+      <li>슬래시 명령어(<code>/신곡일정</code>, <code>/최신영상</code>, <code>/공식링크</code>, <code>/라이브등록</code>, <code>/알림설정</code>, <code>/알림상태</code>, <code>/도움말</code>) 응답</li>
+      <li>알림 역할 버튼을 통한 역할 부여·해제</li>
+      <li>중복 알림 방지 및 서비스 오류 점검</li>
+    </ul>
+    <p>위 목적 외로 정보를 이용하지 않으며, 광고·마케팅·프로파일링에 사용하지 않습니다.</p>
+
+    <h2>5. 보관 기간 및 파기</h2>
+    <ol>
+      <li>봇이 저장하는 정보는 위 목적을 달성할 때까지, 또는 봇이 해당 서버에서 운영되는 동안 보관됩니다.</li>
+      <li>다음의 경우 해당 정보는 지체 없이 파기됩니다.
+        <ul>
+          <li>운영자가 서비스 운영을 종료하는 경우</li>
+          <li>서버 관리자 또는 이용자가 이메일로 삭제를 요청하는 경우</li>
+          <li>보관 목적이 달성되어 더 이상 필요하지 않은 경우</li>
+        </ul>
+      </li>
+      <li>파기는 <code>state.json</code> 파일에서 해당 항목을 삭제하거나 파일 전체를 삭제하는 방법으로 이루어집니다.</li>
+    </ol>
+
+    <h2>6. 제3자 제공 및 판매</h2>
+    <p>운영자는 봇이 저장·처리하는 정보를 <strong>제3자에게 제공, 공유, 판매하지 않습니다.</strong> 다만, 법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에는 관련 법령이 정한 범위에서 대응할 수 있습니다.</p>
+
+    <h2>7. 외부 서비스와의 통신</h2>
+    <p>봇은 기능 수행을 위해 아래 외부 서비스와 통신합니다. 각 서비스가 자체적으로 처리하는 정보에는 해당 서비스의 개인정보처리방침이 적용됩니다.</p>
+    <ul>
+      <li><strong>Discord</strong>: 명령어 응답, 알림 메시지 전송, 역할 부여·해제를 위해 Discord API를 사용합니다.</li>
+      <li><strong>YouTube 공개 RSS 피드</strong>: M홀맨 유튜브 채널(<code>UCfIBQeCox3RrylgMYaWa8oQ</code>)의 <strong>공개</strong> 피드만 읽어 새 영상 정보를 확인합니다. 로그인·쿠키·개인 정보는 전달하지 않습니다.</li>
+    </ul>
+    <p>봇의 상태 파일은 봇이 실행되는 호스팅 서버(클라우드 서버 등)에 저장될 수 있으며, 이 경우 운영자는 해당 호스팅 환경의 접근 권한을 최소한으로 관리합니다.</p>
+
+    <h2>8. 쿠키 및 자동 수집 도구</h2>
+    <p>이 방침 페이지와 함께 제공되는 공식 안내 웹페이지는 정적(Static) 페이지로, <strong>쿠키·웹 비콘·방문자 분석 도구를 사용하지 않습니다.</strong> 다만 웹페이지가 게시된 호스팅 제공자(예: GitHub Pages)는 자체 정책에 따라 표준 웹 서버 접속 로그(IP 주소, 접속 시각, 브라우저 정보 등)를 기록할 수 있습니다.</p>
+
+    <h2>9. 안전성 확보 조치</h2>
+    <ul>
+      <li>봇은 디스코드 봇 토큰 등 민감한 인증 정보를 소스 코드에 하드코딩하지 않고 환경 변수로 분리하여 관리합니다.</li>
+      <li>상태 파일(<code>state.json</code>)은 봇 실행 서버 내부에만 보관하며, 공개 저장소나 공개 웹에 노출하지 않습니다.</li>
+      <li>봇은 필요한 최소한의 디스코드 권한(메시지 전송, 역할 관리 등)만 요청하며, 관리자 전용 명령어는 서버 관리 권한 보유자만 사용할 수 있도록 제한합니다.</li>
+    </ul>
+
+    <h2>10. 아동의 개인정보</h2>
+    <p>봇은 아동을 대상으로 개인정보를 의도적으로 수집하지 않으며, 애초에 일반 이용자의 개인정보를 수집하지 않습니다. 디스코드 서비스 이용에는 디스코드가 정한 최소 연령 요건이 적용됩니다.</p>
+
+    <h2>11. 이용자의 권리 및 행사 방법</h2>
+    <p>이용자와 서버 관리자는 언제든지 아래 방법으로 봇이 보관 중인 정보의 확인·삭제를 요청할 수 있습니다.</p>
+    <ul>
+      <li><strong>이메일 요청</strong>: 아래 문의 이메일로 삭제·문의를 접수하면, 운영자는 요청 내용을 확인한 뒤 지체 없이 처리합니다.</li>
+      <li><strong>서버에서 봇 추방</strong>: 서버에서 봇을 추방하면 해당 서버로의 알림이 중단되며, 요청 시 관련 설정 정보를 삭제합니다.</li>
+    </ul>
+
+    <h2>12. 방침의 변경</h2>
+    <p>운영자는 관련 법령 또는 서비스 변경에 따라 이 방침을 개정할 수 있으며, 개정 시 시행일 이전에 이 페이지에 게시하여 안내합니다. 중요한 변경이 있는 경우 디스코드 공지 채널 등을 통해서도 알릴 수 있습니다.</p>
+
+    <h2>13. 문의처</h2>
+    <p>이 방침 또는 봇의 데이터 처리에 관한 문의·삭제 요청은 아래 연락처로 접수해 주시기 바랍니다.</p>
+    <div class="contact-box">
+      운영자: M홀맨(MHolman) / MH Music<br />
+      개인정보·데이터 문의 및 삭제 요청: <a href="mailto:omen-deafness-claw@duck.com">omen-deafness-claw@duck.com</a><br />
+      공식 링크: <a href="https://nextgen.kr/sdwop" target="_blank" rel="noopener">https://nextgen.kr/sdwop</a> · <a href="https://www.youtube.com/@mholman.5252" target="_blank" rel="noopener">https://www.youtube.com/@mholman.5252</a>
+    </div>
+  </article>
+
+  <section class="en-box" lang="en" aria-label="English summary">
+    <span class="badge-en">ENGLISH SUMMARY</span>
+    <h2>Privacy Policy — English Summary</h2>
+    <p class="en-note">This is a convenience translation. In case of any discrepancy, the Korean version prevails.</p>
+    <h3>1. Overview</h3>
+    <p>This Privacy Policy explains how &ldquo;M홀맨 공식 봇&rdquo; (MHolman Official Bot, Discord Application ID <code>1586896597483130983</code>), operated by M홀맨 (MHolman) / MH Music, handles data.</p>
+    <h3>2. What We Do NOT Collect</h3>
+    <p>The bot does <strong>not</strong> collect or store ordinary users&rsquo; message content, personal identifiers (name, email, phone number, address), voice data, or profile details. It does not use Discord&rsquo;s privileged intents (Message Content, Members) and only responds to slash commands and button interactions directed at it.</p>
+    <h3>3. What the Bot Stores</h3>
+    <p>To deliver notifications and avoid duplicates, the bot keeps only minimal technical state in a <code>state.json</code> file on its host:</p>
+    <ul>
+      <li>Discord channel and role IDs used for notifications;</li>
+      <li>the last detected YouTube video ID, related titles/timestamps, and a short list of recently notified video IDs;</li>
+      <li>whether scheduled song release reminders (D-7, D-3, D-1, D-DAY) have been sent;</li>
+      <li>live stream schedules registered by server administrators (title, date/time, link, description; up to 30 entries);</li>
+      <li>last check time and error logs for monitoring.</li>
+    </ul>
+    <p>The bot does not store which user ran a command. Notification roles are managed by Discord&rsquo;s own role system; the bot does not keep a separate record of role members.</p>
+    <h3>4. How We Use It</h3>
+    <p>Only to send YouTube upload notifications, song release D-Day reminders, respond to slash commands (<code>/신곡일정</code>, <code>/최신영상</code>, <code>/공식링크</code>, <code>/라이브등록</code>, <code>/알림설정</code>, <code>/알림상태</code>, <code>/도움말</code>), toggle notification roles via buttons, and prevent duplicate alerts. No advertising, marketing, or profiling.</p>
+    <h3>5. Retention and Deletion</h3>
+    <p>State data is kept only while the bot operates the relevant server or until the purpose is fulfilled. It is deleted when the service ends or upon request. To request deletion, email <a href="mailto:omen-deafness-claw@duck.com">omen-deafness-claw@duck.com</a>.</p>
+    <h3>6. Sharing</h3>
+    <p>We do not share, sell, or provide data to third parties, except where required by applicable law.</p>
+    <h3>7. External Services</h3>
+    <p>The bot communicates with Discord&rsquo;s API to send messages and manage roles, and reads only the <em>public</em> YouTube RSS feed of the channel <code>UCfIBQeCox3RrylgMYaWa8oQ</code>. No login credentials or personal data are sent to YouTube. Each external service&rsquo;s own privacy policy applies to its processing.</p>
+    <h3>8. Cookies and Analytics</h3>
+    <p>These static web pages use no cookies, web beacons, or analytics tools. The hosting provider (e.g., GitHub Pages) may keep standard server access logs under its own policy.</p>
+    <h3>9. Security</h3>
+    <p>Bot credentials are kept in environment variables rather than source code; <code>state.json</code> is stored only on the bot&rsquo;s host and never published; the bot requests only the minimum Discord permissions it needs.</p>
+    <h3>10. Children&rsquo;s Privacy</h3>
+    <p>The bot does not intentionally collect personal information from children and does not collect personal information from ordinary users at all. Discord&rsquo;s minimum age requirements apply to use of Discord.</p>
+    <h3>11. Your Rights</h3>
+    <p>You or a server administrator may request access to or deletion of stored data at any time by emailing <a href="mailto:omen-deafness-claw@duck.com">omen-deafness-claw@duck.com</a>, or by removing the bot from the server.</p>
+    <h3>12. Changes</h3>
+    <p>We may update this Policy; material changes will be posted on this page before they take effect.</p>
+    <h3>13. Contact</h3>
+    <p>M홀맨 (MHolman) / MH Music — Email: <a href="mailto:omen-deafness-claw@duck.com">omen-deafness-claw@duck.com</a> — Links: <a href="https://nextgen.kr/sdwop" target="_blank" rel="noopener">https://nextgen.kr/sdwop</a>, <a href="https://www.youtube.com/@mholman.5252" target="_blank" rel="noopener">https://www.youtube.com/@mholman.5252</a></p>
+    <p style="margin-top:12px;">Effective date: December 28, 2026.</p>
+  </section>
+
+  <div class="back-row">
+    <a class="btn" href="./index.html">← 홈으로</a>
+    <a class="btn btn-primary" href="./terms.html">이용약관 보기 →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>© 2026 M홀맨(MHolman) / MH Music · M홀맨 공식 봇 (Application ID 1586896597483130983)</div>
+    <div class="foot-links">
+      <a href="./index.html">홈</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="mailto:omen-deafness-claw@duck.com">omen-deafness-claw@duck.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
