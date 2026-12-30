@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>M홀맨 후원</title>
+  <meta name="description" content="음악과 영상, 그리고 꿈을 향해 — M홀맨(MHolman · MH Music) 공식 후원 및 응원 페이지" />
+  <link rel="icon" type="image/png" href="profile.png" />
+  <meta property="og:title" content="M홀맨 공식 후원 페이지" />
+  <meta property="og:description" content="음악과 영상, 그리고 꿈을 향해 — M홀맨(MHolman · MH Music)을 응원해 주세요!" />
+  <meta property="og:image" content="https://sssdfghjklasd-hash.github.io/mholman-bot-legal/s/banner.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --cream: #fcf0da;
+      --cream-deep: #f4e2c2;
+      --paper: #fffdf7;
+      --ink: #1f1d1a;
+      --ink-soft: #595248;
+      --pink: #ffdce7;
+      --pink-strong: #d95d84;
+      --sky: #d9f0fc;
+      --sky-strong: #2383bf;
+      --red: #e03e36;
+      --yellow: #ffe7a3;
+      --mint: #d8f3df;
+      --mint-strong: #1e7c3e;
+      --shadow: 3px 3px 0 #1f1d1a;
+      --shadow-sm: 2px 2px 0 #1f1d1a;
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: 0 0 calc(32px + env(safe-area-inset-bottom));
+      background-image:
+        radial-gradient(circle at 12px 12px, rgba(31, 29, 26, 0.05) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .wrap {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Banner */
+    .hero-banner {
+      background: var(--cream);
+      border-bottom: 2.5px solid var(--ink);
+      padding: 18px 14px 12px;
+    }
+    .hero-banner-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .hero-banner img {
+      width: 100%;
+      max-width: 680px;
+      display: block;
+      margin: 0 auto;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      margin-top: 18px;
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .pfp-wrap {
+      flex-shrink: 0;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      background: #000;
+    }
+    .pfp-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      display: block;
+    }
+    .profile-body {
+      min-width: 0;
+      flex: 1;
+    }
+    .profile-name {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-family: "Pretendard", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--pink);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .tag.sky { background: var(--sky); }
+    .profile-desc {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      word-break: keep-all;
+    }
+
+    /* Section */
+    .section {
+      margin-top: 22px;
+    }
+    .section-title {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 2px;
+    }
+    .dot-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 1.5px solid var(--ink);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-mark.pink { background: var(--pink-strong); }
+    .dot-mark.sky { background: var(--sky-strong); }
+    .dot-mark.green { background: var(--mint-strong); }
+
+    /* Support Primary Card */
+    .support-main {
+      background: var(--pink);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
+    }
+    .support-main-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .support-main h2 {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+    .support-main p {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .btn-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fffdf7;
+      flex: 1 1 200px;
+    }
+    .btn-white {
+      background: var(--paper);
+      color: var(--ink);
+      flex: 1 1 130px;
+    }
+    .btn-sky {
+      background: var(--sky);
+      color: var(--ink);
+    }
+
+    /* Grid cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      min-width: 0;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-sub {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      word-break: keep-all;
+    }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--yellow);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .status-pill.live {
+      background: var(--mint);
+      color: var(--ink);
+    }
+    .card-action {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: var(--sky);
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-action:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    /* Goal / Progress */
+    .goal-card {
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .goal-label {
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .goal-num {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 20px;
+      color: var(--sky-strong);
+    }
+    .bar-track {
+      margin-top: 10px;
+      width: 100%;
+      height: 18px;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 95.5%;
+      background: var(--sky-strong);
+      border-right: 2px solid var(--ink);
+    }
+    .goal-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .goal-chip {
+      background: var(--cream);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Release Schedule */
+    .release-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .release-item {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .release-date {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--yellow);
+      border: 1.5px solid var(--ink);
+      white-space: nowrap;
+    }
+    .release-name {
+      font-weight: 800;
+      font-size: 15px;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    /* SNS Links */
+    .sns-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .sns-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .sns-link {
+      min-height: 48px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .sns-link:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .sns-link strong { font-size: 14px; }
+    .sns-link span { font-size: 12px; color: var(--ink-soft); }
+
+    /* Cheer Board */
+    .cheer-box {
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .cheer-btn-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cheer-count {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 20px;
+      color: var(--pink-strong);
+    }
+    .cheer-form {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+    }
+    .cheer-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .cheer-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cheer-item {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--ink);
+      background: var(--cream);
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cheer-item small {
+      color: var(--ink-soft);
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fffdf7;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+    footer a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 480px) {
+      .profile-card { padding: 16px; gap: 14px; }
+      .pfp-wrap { width: 70px; height: 70px; }
+      .profile-name { font-size: 21px; }
+      .cheer-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-banner">
+    <div class="hero-banner-inner">
+      <img src="banner.jpg" alt="구독! M홀맨 — 음악과 영상, 그리고 꿈을 향해" />
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Profile -->
+    <section class="profile-card" aria-label="크리에이터 소개">
+      <div class="pfp-wrap">
+        <img src="profile.png" alt="M홀맨 프로필" />
+      </div>
+      <div class="profile-body">
+        <div class="profile-name">
+          <span>M홀맨</span>
+          <span class="tag">MH Music</span>
+          <span class="tag sky">@mholman.5252</span>
+        </div>
+        <p class="profile-desc">
+          음악과 영상, 그리고 꿈을 향해 달리는 학생 크리에이터입니다. 보내주시는 응원은 신곡 제작과 더 좋은 콘텐츠를 만드는 데 소중히 쓰입니다!
+        </p>
+      </div>
+    </section>
+
+    <!-- Primary Support -->
+    <section class="section">
+      <h2 class="section-title"><span class="dot-mark"></span>후원하기</h2>
+      <div class="support-main">
+        <div class="support-main-head">
+          <div>
+            <h2>넥스트젠 공식 후원 · 링크</h2>
+            <p>M홀맨 공식 페이지(nextgen.kr/sdwop)에서 안전하게 응원하고 공식 채널을 한 번에 확인할 수 있어요.</p>
+          </div>
+          <span class="status-pill live">운영 중</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://nextgen.kr/sdwop" target="_blank" rel="noopener noreferrer">
+            후원 페이지 열기 →
+          </a>
+          <button type="button" class="btn btn-white" id="copyBtn">
+            링크 복사
+          </button>
+        </div>
+        <div class="goal-chip" style="margin-top:10px;display:inline-block;user-select:all;-webkit-user-select:all;font-size:13.5px;">
+          https://nextgen.kr/sdwop
+        </div>
+      </div>
+    </section>
+
+    <!-- Additional Support Slots -->
+    <section class="section">
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-title">
+            <span>투네이션 · 치지직 후원</span>
+            <span class="status-pill">연결 예정</span>
+          </div>
+          <p class="card-sub">후원 주소를 확정해 두면 이 버튼에서 바로 이동할 수 있게 연결해 둘 수 있어요.</p>
+        </article>
+        <article class="card">
+          <div class="card-title">
+            <span>유튜브 구독 & 멤버십</span>
+            <span class="status-pill live">구독 1,798</span>
+          </div>
+          <p class="card-sub">구독과 영상 끝까지 시청해 주시는 것만으로도 수익 창출에 정말 큰 힘이 돼요.</p>
+          <a class="card-action" href="https://www.youtube.com/@mholman.5252" target="_blank" rel="noopener noreferrer">
+            유튜브 가기 →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- YouTube Goal Progress -->
+    <section class="section">
+      <h2 class="section-title"><span class="dot-mark sky"></span>수익 창출 목표 현황</h2>
+      <div class="goal-card">
+        <div class="goal-top">
+          <span class="goal-label">유효 시청 시간 (1차 목표 3,000시간)</span>
+          <span class="goal-num">2,865 / 3,000시간</span>
+        </div>
+        <div class="bar-track" role="progressbar" aria-valuenow="95.5" aria-valuemin="0" aria-valuemax="100">
+          <div class="bar-fill"></div>
+        </div>
+        <div class="goal-meta">
+          <span class="goal-chip">남은 시간 135시간</span>
+          <span class="goal-chip">업로드 3 / 3개 완료</span>
+          <span class="goal-chip">Shorts 6.9만 / 300만</span>
+        </div>
+        <p class="card-sub" style="margin-top:10px;">
+          ※ 2026년 12월 24일 기준(채널 공식 공지 기준).
+        </p>
+      </div>
+    </section>
+
+    <!-- Upcoming Music -->
+    <section class="section">
+      <h2 class="section-title"><span class="dot-mark pink"></span>2027 신곡 발매 일정</h2>
+      <div class="release-list">
+        <div class="release-item">
+          <span class="release-date">2027. 01. 14</span>
+          <span class="release-name">나도 어른이 될까요</span>
+        </div>
+        <div class="release-item">
+          <span class="release-date">2027. 02. 11</span>
+          <span class="release-name">꿈을 향해, 다시 한번</span>
+        </div>
+        <div class="release-item">
+          <span class="release-date">2027. 03. 11</span>
+          <span class="release-name">합창곡 (Choral Song)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official SNS -->
+    <section class="section">
+      <h2 class="section-title"><span class="dot-mark green"></span>공식 채널</h2>
+      <div class="sns-grid">
+        <a class="sns-link" href="https://www.youtube.com/@mholman.5252" target="_blank" rel="noopener noreferrer">
+          <strong>YouTube</strong>
+          <span>@mholman.5252</span>
+        </a>
+        <a class="sns-link" href="https://www.instagram.com/mholman.5252" target="_blank" rel="noopener noreferrer">
+          <strong>Instagram</strong>
+          <span>@mholman.5252</span>
+        </a>
+        <a class="sns-link" href="https://www.instagram.com/mholman.official" target="_blank" rel="noopener noreferrer">
+          <strong>Instagram 공식</strong>
+          <span>@mholman.official</span>
+        </a>
+        <a class="sns-link" href="https://x.com/mholman5252" target="_blank" rel="noopener noreferrer">
+          <strong>X (Twitter)</strong>
+          <span>@mholman5252</span>
+        </a>
+        <a class="sns-link" href="https://www.tiktok.com/@mholman.5252" target="_blank" rel="noopener noreferrer">
+          <strong>TikTok</strong>
+          <span>@mholman.5252</span>
+        </a>
+        <a class="sns-link" href="https://www.threads.com/@mholman.5252" target="_blank" rel="noopener noreferrer">
+          <strong>Threads</strong>
+          <span>@mholman.5252</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Cheer Note -->
+    <section class="section">
+      <h2 class="section-title"><span class="dot-mark pink"></span>응원 한마디</h2>
+      <div class="cheer-box">
+        <div class="cheer-btn-wrap">
+          <button type="button" class="btn btn-sky" id="heartBtn">응원 하트 누르기</button>
+          <span class="cheer-count" id="heartCount">0회 응원</span>
+        </div>
+        <form class="cheer-form" id="cheerForm">
+          <input class="cheer-input" id="cheerInput" type="text" maxlength="60" placeholder="M홀맨에게 짧은 응원 메모를 남겨 보세요 (예: 신곡 기대해요!)" />
+          <button type="submit" class="btn btn-primary" style="flex:0 0 auto;">남기기</button>
+        </form>
+        <div class="cheer-list" id="cheerList"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        협업 · 문의:
+        <a href="mailto:omen-deafness-claw@duck.com">omen-deafness-claw@duck.com</a>
+        ·
+        <a href="mailto:xsxsosx@naver.com">xsxsosx@naver.com</a>
+      </p>
+      <p>
+        <a href="https://sssdfghjklasd-hash.github.io/mholman-bot-legal/" target="_blank" rel="noopener noreferrer">M홀맨 공식 봇</a>
+        · © 2026 MH Music / M홀맨
+      </p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SUPPORT_URL = "https://nextgen.kr/sdwop";
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      }
+
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(SUPPORT_URL);
+          } else {
+            const t = document.createElement("textarea");
+            t.value = SUPPORT_URL;
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand("copy");
+            document.body.removeChild(t);
+          }
+          showToast("후원 링크가 복사됐어요!");
+        } catch (e) {
+          showToast(SUPPORT_URL);
+        }
+      });
+
+      // Safe localStorage helpers
+      function readNum(key) {
+        try { return parseInt(localStorage.getItem(key) || "0", 10) || 0; }
+        catch { return 0; }
+      }
+      function writeVal(key, val) {
+        try { localStorage.setItem(key, String(val)); } catch {}
+      }
+
+      const heartCountEl = document.getElementById("heartCount");
+      let hearts = readNum("mh_cheer_hearts");
+      function renderHearts() {
+        heartCountEl.textContent = hearts + "회 응원";
+      }
+      renderHearts();
+
+      document.getElementById("heartBtn").addEventListener("click", () => {
+        hearts += 1;
+        writeVal("mh_cheer_hearts", hearts);
+        renderHearts();
+        showToast("응원 감사합니다!");
+      });
+
+      // Cheer notes (stored individually under mh_note_*)
+      const cheerListEl = document.getElementById("cheerList");
+      const cheerInputEl = document.getElementById("cheerInput");
+
+      function loadNotes() {
+        const items = [];
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith("mh_note_")) {
+              const raw = localStorage.getItem(k);
+              if (raw) {
+                try {
+                  items.push(JSON.parse(raw));
+                } catch {}
+              }
+            }
+          }
+        } catch {}
+        items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        return items.slice(0, 10);
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        cheerListEl.innerHTML = "";
+        if (!notes.length) {
+          const empty = document.createElement("div");
+          empty.className = "cheer-item";
+          empty.style.color = "#595248";
+          empty.textContent = "첫 번째 응원 메모를 남겨 보세요!";
+          cheerListEl.appendChild(empty);
+          return;
+        }
+        notes.forEach((n) => {
+          const row = document.createElement("div");
+          row.className = "cheer-item";
+          const txt = document.createElement("span");
+          txt.textContent = n.text;
+          const time = document.createElement("small");
+          time.textContent = n.date || "";
+          row.appendChild(txt);
+          row.appendChild(time);
+          cheerListEl.appendChild(row);
+        });
+      }
+      renderNotes();
+
+      document.getElementById("cheerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = (cheerInputEl.value || "").trim();
+        if (!text) return;
+        const now = new Date();
+        const dateStr = (now.getMonth() + 1) + "/" + now.getDate();
+        const key = "mh_note_" + Date.now();
+        writeVal(key, JSON.stringify({ text, date: dateStr, ts: Date.now() }));
+        cheerInputEl.value = "";
+        renderNotes();
+        showToast("응원 메모가 저장됐어요!");
+      });
+    })();
+  </script>
+</body>
+</html>
