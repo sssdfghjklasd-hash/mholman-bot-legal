@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <title>M홀맨 후원</title>
   <meta name="description" content="음악과 영상, 그리고 꿈을 향해 — M홀맨(MHolman · MH Music) 공식 후원 및 응원 페이지" />
   <link rel="icon" type="image/png" href="profile.png" />
@@ -742,7 +745,52 @@
       }
       renderHearts();
 
+      // Defense mode: rate limiting & safe validation (XSS/spam shield)
+      const ALLOWED_HOSTS = new Set([
+        "nextgen.kr",
+        "www.youtube.com",
+        "www.instagram.com",
+        "x.com",
+        "www.tiktok.com",
+        "www.threads.com",
+        "sssdfghjklasd-hash.github.io"
+      ]);
+
+      // Block untrusted external link tampering at click time
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest && e.target.closest("a[href]");
+        if (!a) return;
+        const href = a.getAttribute("href") || "";
+        if (href.startsWith("mailto:")) return;
+        try {
+          const u = new URL(href, location.href);
+          if (u.protocol !== "https:" || (u.origin !== location.origin && !ALLOWED_HOSTS.has(u.hostname))) {
+            e.preventDefault();
+            showToast("허용되지 않은 외부 링크가 차단됐어요.");
+          }
+        } catch {
+          e.preventDefault();
+        }
+      }, true);
+
+      function sanitizeText(s) {
+        return String(s || "")
+          .replace(/[\u0000-\u001F\u007F]/g, "")
+          .replace(/[<>]/g, "")
+          .trim()
+          .slice(0, 60);
+      }
+
+      let lastHeartAt = 0;
+      let lastNoteAt = 0;
+
       document.getElementById("heartBtn").addEventListener("click", () => {
+        const now = Date.now();
+        if (now - lastHeartAt < 600) {
+          showToast("잠시만요! 너무 빠른 연속 클릭은 제한돼요.");
+          return;
+        }
+        lastHeartAt = now;
         hearts += 1;
         writeVal("mh_cheer_hearts", hearts);
         renderHearts();
@@ -799,12 +847,22 @@
 
       document.getElementById("cheerForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const text = (cheerInputEl.value || "").trim();
+        const nowTs = Date.now();
+        if (nowTs - lastNoteAt < 3000) {
+          showToast("도배 방지: 3초 뒤에 다시 남겨 주세요.");
+          return;
+        }
+        const text = sanitizeText(cheerInputEl.value);
         if (!text) return;
+        if (/https?:\/\/|www\.|javascript:|data:/i.test(text)) {
+          showToast("보안을 위해 링크/스크립트는 입력할 수 없어요.");
+          return;
+        }
+        lastNoteAt = nowTs;
         const now = new Date();
         const dateStr = (now.getMonth() + 1) + "/" + now.getDate();
-        const key = "mh_note_" + Date.now();
-        writeVal(key, JSON.stringify({ text, date: dateStr, ts: Date.now() }));
+        const key = "mh_note_" + nowTs;
+        writeVal(key, JSON.stringify({ text, date: dateStr, ts: nowTs }));
         cheerInputEl.value = "";
         renderNotes();
         showToast("응원 메모가 저장됐어요!");
